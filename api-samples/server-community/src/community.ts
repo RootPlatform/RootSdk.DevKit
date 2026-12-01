@@ -27,6 +27,7 @@ import {
   CommunityLeaveEvent,
   CommunityLeaveReason,
   Community,
+  CommunityEditResponse,
   CommunityEditRequest,
   ChannelGuid,
   ChannelMessageEvent,
@@ -72,7 +73,7 @@ export async function editCommunity(
   rejectUnverifiedEmail: boolean,
   isAgeRestricted: boolean,
   defaultChannelId?: ChannelGuid,
-): Promise<Community> {
+): Promise<CommunityEditResponse> {
   const request: CommunityEditRequest = {
     name,
     pictureHex,
@@ -109,7 +110,7 @@ async function onCommunityCommand(evt: ChannelMessageCreatedEvent): Promise<void
     const originalName = community.name;
 
     // 2. Edit the community — rename (append "Edited" — no spaces/brackets allowed)
-    const edited: Community = await editCommunity(
+    const edited: CommunityEditResponse = await editCommunity(
       originalName + "Edited",
       community.pictureHex,
       community.rejectUnverifiedEmail,
@@ -123,7 +124,7 @@ async function onCommunityCommand(evt: ChannelMessageCreatedEvent): Promise<void
     lines.push(`✓ get (confirm): name="${confirmed.name}"`);
 
     // 4. Restore original name
-    const restored: Community = await editCommunity(
+    const restored: CommunityEditResponse = await editCommunity(
       originalName,
       community.pictureHex,
       community.rejectUnverifiedEmail,
