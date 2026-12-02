@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@rootsdk/client-app": "^0.23.0",
-    "@rootsdk/client-app-ui": "^0.23.0",
+    "@rootsdk/client-app-ui": "^0.23.1",
     "@rootsdk/server-app": "^0.23.0",
     "@pixelcanvas/gen-client": "file:./networking/gen/client",
     "@pixelcanvas/gen-server": "file:./networking/gen/server",
