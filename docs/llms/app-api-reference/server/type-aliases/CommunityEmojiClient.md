@@ -11,7 +11,7 @@ summary: Service client for managing custom emojis within a community. Community
 
 Service client for managing custom emojis within a community. Community emojis are custom images associated with shortcodes that members can use in messages.
 
-The client provides methods for retrieving and deleting community emojis, as well as events for real-time emoji updates. Emoji creation is managed through the community settings interface; this client provides read and delete access for apps and bots.
+The client provides methods for retrieving, deleting and resolving community emojis, as well as events for real-time emoji updates. Emoji creation is managed through the community settings interface; this client provides read and delete access for apps and bots.
 
 Access this client via `rootServer.community.communityEmojis`.
 
@@ -86,3 +86,21 @@ A promise that resolves to an array of `CommunityEmoji` objects.
 #### Throws
 
 `RootApiException` with `errorCode` set to `NoPermissionToRead` if missing required permissions.
+
+### resolve()
+
+> **resolve**(`request`: [`CommunityEmojiResolveRequest`](CommunityEmojiResolveRequest.md)): `Promise`<[`CommunityEmojiResolveResponse`](CommunityEmojiResolveResponse.md)>
+
+Returns the images for a list of emoji IDs. The emojis can belong to any community, so use this method to read the image of a custom emoji from another community. `get` and `list` only return emojis in the current community.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `request` | [`CommunityEmojiResolveRequest`](CommunityEmojiResolveRequest.md) | The IDs of the emojis to resolve. |
+
+#### Returns
+
+`Promise`<[`CommunityEmojiResolveResponse`](CommunityEmojiResolveResponse.md)>
+
+A promise that resolves to a `CommunityEmojiResolveResponse`. Its `emojis` map has an `AssetInformation` for each ID that matches an emoji.

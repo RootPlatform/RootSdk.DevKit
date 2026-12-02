@@ -51,7 +51,7 @@ In this section, the main goal is to include the member's nickname in your Bot's
 
 1. Run the Bot to test your work.
 
-1. Notice that the `userId` isn't useful to community members. The Root API lets you exchange the `userId` for a `CommunityMember` object that contains the member's `nickname`. This will be much more useful for members to see than the `userId`. Complete the implementation of the following function to get the `nickname`.
+1. Notice that the `userId` isn't useful to community members. The Root API lets you exchange the `userId` for a `CommunityMember` object that contains the member's name in its `username` property. This will be much more useful for members to see than the `userId`. Complete the implementation of the following function to get the name.
 	```ts
 	// add CommunityMember and CommunityMemberGetRequest to your imports
 
@@ -60,7 +60,7 @@ In this section, the main goal is to include the member's nickname in your Bot's
 
 	  // TODO: Call the async method rootServer.community.communityMember.get() to retrieve a CommunityMember object
 
-	  // TODO: Extract and return the nickname property.
+	  // TODO: Extract and return the username property.
 	}
 	```
 
@@ -73,7 +73,7 @@ In this section, the main goal is to include the member's nickname in your Bot's
 
 	  const member: CommunityMember = await rootServer.community.communityMembers.get(request);
 
-	  return member.nickname;
+	  return member.username;
 	}
 	```
 	

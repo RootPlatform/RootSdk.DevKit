@@ -39,6 +39,10 @@ Hate speech or discriminatory content.
 
 Impersonating another person or entity.
 
+### Malware
+
+> **Malware**: `12`
+
 ### Misinformation
 
 > **Misinformation**: `9`
@@ -56,6 +60,14 @@ Generally objectionable content.
 > **Other**: `1`
 
 Other reason not covered by specific categories.
+
+### Privacy
+
+> **Privacy**: `14`
+
+### Scam
+
+> **Scam**: `13`
 
 ### Sexualcontent
 

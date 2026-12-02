@@ -107,13 +107,13 @@ async function onJoined(evt: CommunityJoinedEvent): Promise<void> {
   if (!community.defaultChannelId)
     return;
 
-  // Look up the new member's nickname
+  // Look up the new member's name
   const memberRequest: CommunityMemberGetRequest = { userId: evt.userId };
   const member: CommunityMember = await rootServer.community.communityMembers.get(memberRequest);
-  const nickname: string = member.nickname;
+  const name: string = member.username;
 
   // Post a welcome message
-  const messageRequest: ChannelMessageCreateRequest = { channelId: community.defaultChannelId, content: `${nickname} joined` };
+  const messageRequest: ChannelMessageCreateRequest = { channelId: community.defaultChannelId, content: `${name} joined` };
   await rootServer.community.channelMessages.create(messageRequest);
 }
 ```

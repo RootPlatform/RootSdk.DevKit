@@ -366,6 +366,19 @@
       { "permission": "manageCommunity", "target": "on the community" }
     ]
   },
+  "CommunityClient.setNotificationDefault": {
+    "manifestPermissions": [
+      { "permission": "manageCommunity", "category": "Community" }
+    ],
+    "accessRuleTargets": [
+      { "permission": "manageCommunity", "target": "on the community" }
+    ]
+  },
+
+  "CommunityLinkClient.appCreate": {
+    "manifestPermissions": [],
+    "accessRuleTargets": []
+  },
 
   "CommunityMemberBanClient.create": {
     "manifestPermissions": [
@@ -536,5 +549,9 @@
     "accessRuleTargets": [
       { "permission": "manageEmojis", "target": "on the community" }
     ]
+  },
+  "CommunityEmojiClient.resolve": {
+    "manifestPermissions": [],
+    "accessRuleTargets": []
   }
 }

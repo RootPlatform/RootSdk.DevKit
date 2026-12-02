@@ -2,12 +2,16 @@
 path: app-api-reference/server/type-aliases/ChannelWebRtc.md
 audience: app
 category: reference
-summary: Object type with properties: channelId, communityId, deviceId, isAdminDeafened, ... (Channels).
+summary: Object type with properties: callId, channelId, communityId, deviceId, ... (Channels).
 ---
 
 > **ChannelWebRtc** = `object`
 
 ## Properties
+
+### callId?
+
+> `optional` **callId?**: `CallGuid`
 
 ### channelId
 
@@ -44,6 +48,10 @@ summary: Object type with properties: channelId, communityId, deviceId, isAdminD
 ### isVideoPaused
 
 > **isVideoPaused**: `boolean`
+
+### roomRevision
+
+> **roomRevision**: `bigint`
 
 ### userId
 

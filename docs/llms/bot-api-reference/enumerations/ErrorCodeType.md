@@ -143,6 +143,18 @@ summary: Enumeration (Error Handling).
 
 > **PolicyCommunityNotDiscoverable**: `406`
 
+### PolicyCosmeticClaimCodeInvalid
+
+> **PolicyCosmeticClaimCodeInvalid**: `409`
+
+### PolicyCosmeticNotClaimable
+
+> **PolicyCosmeticNotClaimable**: `408`
+
+### PolicyEmailNotVerified
+
+> **PolicyEmailNotVerified**: `407`
+
 ### PolicyLastPrimaryAuthFactor
 
 > **PolicyLastPrimaryAuthFactor**: `402`

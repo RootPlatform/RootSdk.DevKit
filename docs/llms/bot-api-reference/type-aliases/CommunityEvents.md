@@ -81,3 +81,49 @@ rootServer.community.communities.on(CommunityEvent.CommunityLeave, (evt: Communi
   // ...
 });
 ```
+
+### communityBillingCore.assigned
+
+> **communityBillingCore.assigned**: (`evt`: [`CommunityBillingCoreAssignedEvent`](CommunityBillingCoreAssignedEvent.md)) => `void`
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `evt` | [`CommunityBillingCoreAssignedEvent`](CommunityBillingCoreAssignedEvent.md) |
+
+#### Returns
+
+`void`
+
+#### Example
+
+```typescript
+import { rootServer, CommunityEvent, CommunityBillingCoreAssignedEvent } from "@rootsdk/server-bot";
+rootServer.community.communities.on(CommunityEvent.CommunityBillingCoreAssigned, (evt: CommunityBillingCoreAssignedEvent) => {
+  // ...
+});
+```
+
+### communityBillingCore.removed
+
+> **communityBillingCore.removed**: (`evt`: [`CommunityBillingCoreRemovedEvent`](CommunityBillingCoreRemovedEvent.md)) => `void`
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `evt` | [`CommunityBillingCoreRemovedEvent`](CommunityBillingCoreRemovedEvent.md) |
+
+#### Returns
+
+`void`
+
+#### Example
+
+```typescript
+import { rootServer, CommunityEvent, CommunityBillingCoreRemovedEvent } from "@rootsdk/server-bot";
+rootServer.community.communities.on(CommunityEvent.CommunityBillingCoreRemoved, (evt: CommunityBillingCoreRemovedEvent) => {
+  // ...
+});
+```

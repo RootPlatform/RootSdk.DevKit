@@ -24,7 +24,7 @@
             "networking/gen/server"
           ],
           "nodeModules": [
-            "server/node_modules"
+            "node_modules"
           ]
         }
       }
@@ -118,7 +118,7 @@
               },
               "examples": [
                 [
-                  "server/node_modules"
+                  "node_modules"
                 ]
               ]
             }
@@ -140,7 +140,7 @@
                 "networking/gen/server"
               ],
               "nodeModules": [
-                "server/node_modules"
+                "node_modules"
               ]
             }
           }

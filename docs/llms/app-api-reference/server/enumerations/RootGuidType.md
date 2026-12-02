@@ -214,3 +214,11 @@ A user account. Distinct from `CommunityMember`, which represents a user's membe
 > **Unknown**: `0`
 
 The entity type could not be determined.
+
+### UserCosmetic
+
+> **UserCosmetic**: `45`
+
+### UserCustomTheme
+
+> **UserCustomTheme**: `44`

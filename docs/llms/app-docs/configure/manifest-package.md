@@ -29,7 +29,7 @@ Apps have both a client (the browser-based UI) and a server. A typical manifest 
         "server/dist"
       ],
       "nodeModules": [
-        "server/node_modules"
+        "node_modules"
       ]
     }
   }
@@ -52,7 +52,7 @@ The `server` section specifies your server entry point and which files to includ
 | -------- | ---- | -------- | ----------- |
 | `launch` | `string` | Yes | Path to the JavaScript entry point that Root executes to start your server (e.g., `server/dist/main.js`). Must be a `.js` file. |
 | `deploy` | `string[]` | Yes | Directories to include in the server package, relative to the project root. Typically your compiled output (e.g., `["server/dist"]`). |
-| `nodeModules` | `string[]` | Yes | `node_modules` directories to bundle with your server. These are your production dependencies (e.g., `["server/node_modules"]`). |
+| `nodeModules` | `string[]` | Yes | `node_modules` directories to bundle with your server. These are your production dependencies (e.g., `["node_modules"]`). See [Where npm installs dependencies](#where-npm-installs-dependencies). |
 
 ## How packaging works
 
@@ -64,6 +64,12 @@ When you push, the CLI:
 4. Bundles everything into a `.pkg` file along with your `root-manifest.json`.
 
 The `deploy` array can include multiple directories if your compiled output spans more than one folder (e.g., `["server/dist", "networking/gen/server"]`).
+
+## Where npm installs dependencies
+
+A project created with `npm create root` is an npm workspace: `server`, `client` and `networking` are packages of the project root. npm installs their dependencies in the root `node_modules` folder, so `nodeModules` lists `node_modules`.
+
+npm creates `server/node_modules` only when the server needs a different version of a package than the root has. If your project has that folder, add it to the list. Don't list a folder that doesn't exist: packaging fails.
 
 ## Excluded modules
 

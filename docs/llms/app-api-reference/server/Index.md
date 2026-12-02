@@ -41,6 +41,8 @@ Community management, member events, roles, bans, and moderation.
 
 - [CommunityAppLogType](enumerations/CommunityAppLogType.md) - Enum defining severity levels for community app log entries.
 - [CommunityCategory](enumerations/CommunityCategory.md) - Enumeration (Community).
+- [CommunityDeveloperType](enumerations/CommunityDeveloperType.md) - Enumeration (Community).
+- [CommunityDiscoverableRequirement](enumerations/CommunityDiscoverableRequirement.md) - Enumeration (Community).
 - [CommunityEmojiEvent](enumerations/CommunityEmojiEvent.md) - Enum providing string constants for community emoji event names.
 - [CommunityEvent](enumerations/CommunityEvent.md) - Enum providing string constants for community event names.
 - [CommunityLeaveReason](enumerations/CommunityLeaveReason.md) - Enum indicating why a user left a community.
@@ -86,6 +88,12 @@ Message types, directions, and related types.
 
 - [MessageDirectionTake](enumerations/MessageDirectionTake.md) - Controls the direction of message pagination when listing messages with `ChannelMessageClient.list()`.
 - [MessageType](enumerations/MessageType.md) - Enum indicating the type of message.
+
+#### Notifications
+
+Notification types and delivery.
+
+- [NotificationStatus](enumerations/NotificationStatus.md) - Enum for a notification level.
 
 #### Root Core
 
@@ -277,7 +285,7 @@ Channel and channel group management, directories, files, messages, and events.
 - [ChannelOrChannelGroupGuid](type-aliases/ChannelOrChannelGroupGuid.md) - Identifies either a channel or a channel group.
 - [ChannelOverlayPermission](type-aliases/ChannelOverlayPermission.md) - Defines permission overrides for channel-level operations.
 - [ChannelPermission](type-aliases/ChannelPermission.md) - Permissions that control actions on a specific channel or its contents.
-- [ChannelWebRtc](type-aliases/ChannelWebRtc.md) - Object type with properties: channelId, communityId, deviceId, isAdminDeafened, ...
+- [ChannelWebRtc](type-aliases/ChannelWebRtc.md) - Object type with properties: callId, channelId, communityId, deviceId, ...
 - [ChannelWebRtcClient](type-aliases/ChannelWebRtcClient.md) - Service client for monitoring and moderating voice channel participants.
 - [ChannelWebRtcEvents](type-aliases/ChannelWebRtcEvents.md) - Event map type for `ChannelWebRtcClient`.
 - [ChannelWebRtcKickRequest](type-aliases/ChannelWebRtcKickRequest.md) - Request object for removing a participant from a voice channel.
@@ -311,8 +319,10 @@ Community management, member events, roles, bans, and moderation.
 - [CommunityBillingCoreAssignedEvent](type-aliases/CommunityBillingCoreAssignedEvent.md) - Object type with properties: communityId, coreCount, coreId, userId (Community).
 - [CommunityBillingCoreRemovedEvent](type-aliases/CommunityBillingCoreRemovedEvent.md) - Object type with properties: communityId, coreCount, coreId, userId (Community).
 - [CommunityClient](type-aliases/CommunityClient.md) - Service client for managing community settings and properties.
+- [CommunityDetails](type-aliases/CommunityDetails.md) - The current community's properties and counts.
 - [CommunityEditedEvent](type-aliases/CommunityEditedEvent.md) - Event data emitted when a community's properties are modified.
 - [CommunityEditRequest](type-aliases/CommunityEditRequest.md) - Request object for editing a community's properties.
+- [CommunityEditResponse](type-aliases/CommunityEditResponse.md) - The community's properties after an edit.
 - [CommunityEmoji](type-aliases/CommunityEmoji.md) - Represents a custom emoji in a community.
 - [CommunityEmojiClient](type-aliases/CommunityEmojiClient.md) - Service client for managing custom emojis within a community.
 - [CommunityEmojiCreatedEvent](type-aliases/CommunityEmojiCreatedEvent.md) - Event payload emitted when a custom emoji is added to the community.
@@ -320,6 +330,8 @@ Community management, member events, roles, bans, and moderation.
 - [CommunityEmojiDeleteRequest](type-aliases/CommunityEmojiDeleteRequest.md) - Request object for deleting a community emoji.
 - [CommunityEmojiEvents](type-aliases/CommunityEmojiEvents.md) - Event map type for `CommunityEmojiClient`.
 - [CommunityEmojiGetRequest](type-aliases/CommunityEmojiGetRequest.md) - Request object for retrieving a single community emoji.
+- [CommunityEmojiResolveRequest](type-aliases/CommunityEmojiResolveRequest.md) - Request object for resolving emoji IDs to their images.
+- [CommunityEmojiResolveResponse](type-aliases/CommunityEmojiResolveResponse.md) - The images for the emoji IDs passed to `CommunityEmojiClient.resolve()`.
 - [CommunityEvents](type-aliases/CommunityEvents.md) - Event map type for `CommunityClient`.
 - [CommunityGuid](type-aliases/CommunityGuid.md) - Identifies a community.
 - [CommunityInviteLinkCodeExistsRequest](type-aliases/CommunityInviteLinkCodeExistsRequest.md) - Object type with properties: code (Community).
@@ -332,7 +344,7 @@ Community management, member events, roles, bans, and moderation.
 - [CommunityLinkAppCreateResponse](type-aliases/CommunityLinkAppCreateResponse.md) - Object type with properties: url (Community).
 - [CommunityLinkChannelCreateRequest](type-aliases/CommunityLinkChannelCreateRequest.md) - Object type with properties: channelId (Community).
 - [CommunityLinkChannelCreateResponse](type-aliases/CommunityLinkChannelCreateResponse.md) - Object type with properties: url (Community).
-- [CommunityLinkClient](type-aliases/CommunityLinkClient.md) - Type alias for `object` (Community).
+- [CommunityLinkClient](type-aliases/CommunityLinkClient.md) - Service client for creating shareable links.
 - [CommunityLinkMessageRequest](type-aliases/CommunityLinkMessageRequest.md) - Object type with properties: channelId, messageId (Community).
 - [CommunityLinkMessageResponse](type-aliases/CommunityLinkMessageResponse.md) - Object type with properties: url (Community).
 - [CommunityMember](type-aliases/CommunityMember.md) - Represents a user's membership in a community, including their profile information, assigned roles, and membership dates.
@@ -391,6 +403,7 @@ Community management, member events, roles, bans, and moderation.
 - [CommunityRoleListItem](type-aliases/CommunityRoleListItem.md) - Object type with properties: channelPermission, colorHex, communityPermission, id, ...
 - [CommunityRoleMovedEvent](type-aliases/CommunityRoleMovedEvent.md) - Event payload emitted when a role's display order changes in the community's role list.
 - [CommunityRoleMoveRequest](type-aliases/CommunityRoleMoveRequest.md) - Request object for changing a role's display position.
+- [CommunitySetNotificationDefaultRequest](type-aliases/CommunitySetNotificationDefaultRequest.md) - Request object for setting the community's default notification level.
 
 #### Devices
 
@@ -513,6 +526,8 @@ Voice channel WebRTC device and user info types.
 
 - [CustomMemberGroupGuid](type-aliases/CustomMemberGroupGuid.md) - Identifies a custom member group within a community.
 - [EmojiGuid](type-aliases/EmojiGuid.md) - Identifies a custom emoji within a community.
+- [LinkAppCreateRequest](type-aliases/LinkAppCreateRequest.md) - Request object for creating a shareable link to an App.
+- [LinkAppCreateResponse](type-aliases/LinkAppCreateResponse.md) - The shareable link created by `CommunityLinkClient.appCreate()`.
 - [ParentMessage](type-aliases/ParentMessage.md) - Represents a message that another message is replying to.
 - [ReadOnlyMemberGroup](type-aliases/ReadOnlyMemberGroup.md) - Read-only view of a member group.
 - [RoleOrMemberGuid](type-aliases/RoleOrMemberGuid.md) - Identifies either a role, user, app, or bot.

@@ -11,6 +11,14 @@ A thumbnail image within an `AssetPreview`.
 
 ## Properties
 
+### animated
+
+> **animated**: `boolean`
+
+### contentType
+
+> **contentType**: `string`
+
 ### height
 
 > **height**: `number`
