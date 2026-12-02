@@ -15,9 +15,13 @@ Event payload emitted every time a community member opens the community on any d
 
 > **badges**: [`UserBadge`](UserBadge.md)[]
 
-### bannerAssetUri?
+### ~~bannerAssetUri?~~
 
 > `optional` **bannerAssetUri?**: `string`
+
+#### Deprecated
+
+Root no longer sends this. It is always undefined.
 
 ### communityId
 
@@ -29,9 +33,13 @@ The unique identifier of the community.
 
 > **communityRoleIds**: [`CommunityRoleGuid`](CommunityRoleGuid.md)[]
 
-### description?
+### ~~description?~~
 
 > `optional` **description?**: `string`
+
+#### Deprecated
+
+Root no longer sends this. It is always undefined.
 
 ### joinedAt?
 

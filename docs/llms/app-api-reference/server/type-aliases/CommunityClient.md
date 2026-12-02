@@ -19,7 +19,7 @@ Access this client via `rootServer.community.communities`.
 
 ### edit()
 
-> **edit**(`request`: [`CommunityEditRequest`](CommunityEditRequest.md)): `Promise`<[`Community`](Community.md)>
+> **edit**(`request`: [`CommunityEditRequest`](CommunityEditRequest.md)): `Promise`<[`CommunityEditResponse`](CommunityEditResponse.md)>
 
 Edits the current community's properties. This can include changing the name, picture, default channel, email verification requirements, and join throttling settings. The edit method uses full-replace semantics, not patch semantics. Every call replaces the entire community object. Optional fields (`defaultChannelId`, `joinThrottle`) that are omitted from the request will be cleared to null, not preserved at their current values. To avoid accidentally clearing fields you didn't intend to change, always read the current community with `get` first and include the existing values in your edit request.
 
@@ -31,9 +31,9 @@ Edits the current community's properties. This can include changing the name, pi
 
 #### Returns
 
-`Promise`<[`Community`](Community.md)>
+`Promise`<[`CommunityEditResponse`](CommunityEditResponse.md)>
 
-A promise that resolves to the updated `Community` object.
+A promise that resolves to a `CommunityEditResponse` with the updated properties. It does not include the notification properties; call `get` to read them.
 
 #### Throws
 
@@ -53,13 +53,44 @@ Declare the following permissions in your manifest:
 
 ### get()
 
-> **get**(): `Promise`<[`Community`](Community.md)>
+> **get**(): `Promise`<[`CommunityDetails`](CommunityDetails.md)>
 
 Retrieves the current community's properties.
 
 #### Returns
 
-`Promise`<[`Community`](Community.md)>
+`Promise`<[`CommunityDetails`](CommunityDetails.md)>
 
-A promise that resolves to the `Community` object.
+A promise that resolves to a `CommunityDetails` object: the `Community` properties plus discoverability, your code's community permissions and counts such as `memberCount` and `coreCount`.
 
+### setNotificationDefault()
+
+> **setNotificationDefault**(`request`: [`CommunitySetNotificationDefaultRequest`](CommunitySetNotificationDefaultRequest.md)): `Promise`<`void`>
+
+Sets the community's default notification level for members, `All` or `Mention`. The value is saved at any community size, but `All` applies only while the community has 250 members or fewer. Read `effectiveDefaultNotificationStatus` from `get` to see the level that applies. When the value changes, Root sends a `community.edited` event.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `request` | [`CommunitySetNotificationDefaultRequest`](CommunitySetNotificationDefaultRequest.md) | The new default notification level. |
+
+#### Returns
+
+`Promise`<`void`>
+
+A promise that resolves when the default is saved.
+
+#### Throws
+
+`RootApiException` with `errorCode` set to `NoPermissionToEdit` if missing required permissions. Also throws `RootApiException` if `notificationStatus` is not `All` or `Mention`.@authorization
+
+Declare the following permissions in your manifest:
+
+```json
+"permissions": {
+  "community": {
+    "manageCommunity": true
+  }
+}
+```

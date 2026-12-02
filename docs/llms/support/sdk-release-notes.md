@@ -9,6 +9,51 @@ summary: Changes in each release of the Root SDK packages: `@rootsdk/server-app`
 
 Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app` and `@rootsdk/dev-tools`.
 
+## 0.23.0
+
+Released 2026-12-02.
+
+Update every `@rootsdk` package in your project to 0.23.0. All five packages are published together at the same version, including `@rootsdk/client-app`, which has no changes of its own.
+
+### Changes that can affect your code
+
+- **`communities.edit()` returns `CommunityEditResponse` instead of `Community`.** It has the 0.22.0 `Community` fields plus `isDiscoverable` and `isDiscoverableStatus`. If you store the result in a variable typed `Community`, change the type to `CommunityEditResponse`.
+- **Some types have new required fields.** This affects code that builds these objects itself, for example test mocks. Add the new fields:
+  - `Community` and `CommunityEditedEvent`: `defaultNotificationStatus`, `effectiveDefaultNotificationStatus` and `pushRestricted`
+  - `ChannelWebRtc`, `ChannelWebRtcListResponse`, `WebRtcUserDeviceEvent` and the `ChannelWebRtcUser*` events: `roomRevision`
+  - `AssetPreviewImage`: `contentType` and `animated`
+
+### Deprecated
+
+- **`CommunityMember.nickname` is deprecated. Use `username`.** It holds the same value, the member's username. `nickname` keeps working and will be removed in a future release.
+- **`CommunityMemberAttachEvent.bannerAssetUri` and `description` are deprecated.** Root no longer sends them, so they are always `undefined`. Remove code that reads them from the `communityMember.attach` event. They will be removed in a future release.
+
+### New
+
+- `communityEmojis.resolve()` returns the images for a list of emoji IDs, including emojis from other communities. Use it to read the image of a custom emoji in a reaction or message from another community. See [Community emojis](../app-docs/develop/server/community-api/community-emojis.md#resolve-emoji-images).
+- `communities.get()` returns `CommunityDetails`: every `Community` field plus `isDiscoverable`, `isDiscoverableStatus`, `communityPermission`, `communityDeveloperType`, `memberCount`, `roleCount`, `attachedMemberCount`, `appCount` and `coreCount`. Code that types the result as `Community` keeps compiling.
+- `Community` has `defaultNotificationStatus`, `effectiveDefaultNotificationStatus` and `pushRestricted`. The `community.edited` event carries them too.
+- `communities.setNotificationDefault()` sets the community's default notification level for members to `All` or `Mention`. It needs the `manageCommunity` permission.
+- `communityLinks.appCreate()` returns a shareable link to a published App.
+- `NotificationStatus`, `CommunityDiscoverableRequirement` and `CommunityDeveloperType` are exported.
+- `ContentFlagReason` has `Malware`, `Scam` and `Privacy`.
+- WebRTC types and events have an optional `callId` and a `roomRevision`. `AssetPreviewImage` has `contentType` and `animated`.
+- The dev host forwards `setNotificationDefault()` and `appCreate()` to Root.
+
+### Fixes
+
+**App servers**
+
+- A request handler that is not `async` and throws, or returns a plain value instead of a promise, no longer stops your server. Only that request fails, and the client receives an error reply. Before, the server process exited with code 1.
+
+**Packaging CLI**
+
+- The CLI runs on Linux when the home folder does not exist, as in some containers and CI jobs. Before, it failed at start with "Basepath argument is not fully qualified".
+
+**`@rootsdk/client-app-ui`**
+
+- The member picker shows the default Root profile picture for members who have none. Before, it showed a broken image.
+
 ## 0.22.0
 
 Released 2026-11-23.

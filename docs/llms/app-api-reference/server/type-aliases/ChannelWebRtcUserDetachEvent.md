@@ -17,6 +17,10 @@ Event payload emitted when a user leaves a voice channel.
 
 The internal WebRTC track ID for the user's microphone. Optional.
 
+### callId?
+
+> `optional` **callId?**: `CallGuid`
+
 ### channelId
 
 > **channelId**: [`ChannelGuid`](ChannelGuid.md)
@@ -40,6 +44,10 @@ The unique identifier of the user's device.
 > **isKick**: `boolean`
 
 Whether the user was kicked from the channel. When `false`, the user left voluntarily.
+
+### roomRevision
+
+> **roomRevision**: `bigint`
 
 ### screenAudioTrackId?
 

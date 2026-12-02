@@ -163,6 +163,28 @@ void rootServer.community.notifications
 
 See [Error handling](error-handling.md) for the general exception model.
 
+## Community notification default
+
+Separate from the notifications your code sends, each community has a default notification level for messages. It applies to members who have not chosen their own level. Your code can read it and, with the `manageCommunity` permission, change it.
+
+`communities.get()` returns three related fields:
+
+| Field | Meaning |
+|-------|---------|
+| `defaultNotificationStatus` | The level a leader chose: `All` or `Mention`. `Unspecified` means no choice was saved, which Root treats as `Mention`. |
+| `effectiveDefaultNotificationStatus` | The level that applies. It is `All` only when the chosen level is `All` and the community has 250 members or fewer. Otherwise it is `Mention`. |
+| `pushRestricted` | When true, only mentions send push notifications. Root sets it when the community has more than 2,500 members. |
+
+To change the default, call `communities.setNotificationDefault()` with `All` or `Mention`:
+
+```ts
+import { NotificationStatus, rootServer } from "@rootsdk/server-app";
+
+await rootServer.community.communities.setNotificationDefault({ notificationStatus: NotificationStatus.Mention });
+```
+
+Root saves the value at any community size, so a community over 250 members can store `All` while `effectiveDefaultNotificationStatus` stays `Mention`. When the value changes, Root sends a `community.edited` event that carries the three fields. Any other value, such as `None`, is rejected.
+
 ## When to use notifications
 
 Use `send` when a specific member is waiting on something:

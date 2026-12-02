@@ -2,12 +2,38 @@
 path: bot-api-reference/type-aliases/CommunityLinkClient.md
 audience: bot
 category: reference
-summary: Type alias for `object` (Community).
+summary: Service client for creating shareable links.
 ---
 
 > **CommunityLinkClient** = `object`
 
+Service client for creating shareable links.
+
+Access this client via `rootServer.community.communityLinks`.
+
 ## Methods
+
+### appCreate()
+
+> **appCreate**(`request`: [`LinkAppCreateRequest`](LinkAppCreateRequest.md)): `Promise`<[`LinkAppCreateResponse`](LinkAppCreateResponse.md)>
+
+Creates a shareable link to an App. The App must be published, its organization verified, and it must have a released version. Needs no permission.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `request` | [`LinkAppCreateRequest`](LinkAppCreateRequest.md) | Identifies the App to link to. |
+
+#### Returns
+
+`Promise`<[`LinkAppCreateResponse`](LinkAppCreateResponse.md)>
+
+A promise that resolves to a `LinkAppCreateResponse` containing the link.
+
+#### Throws
+
+`RootApiException` with `errorCode` set to `NotFound` if the App does not exist or does not meet these conditions.
 
 ### communityAppCreate()
 

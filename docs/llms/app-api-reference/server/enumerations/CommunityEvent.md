@@ -9,6 +9,14 @@ Enum providing string constants for community event names. Use these values when
 
 ## Enumeration Members
 
+### CommunityBillingCoreAssigned
+
+> **CommunityBillingCoreAssigned**: `"communityBillingCore.assigned"`
+
+### CommunityBillingCoreRemoved
+
+> **CommunityBillingCoreRemoved**: `"communityBillingCore.removed"`
+
 ### CommunityEdited
 
 > **CommunityEdited**: `"community.edited"`

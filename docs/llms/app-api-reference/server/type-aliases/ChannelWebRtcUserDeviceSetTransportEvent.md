@@ -17,6 +17,10 @@ Event payload emitted when a user enables or disables their microphone, camera, 
 
 The internal WebRTC track ID for the user's microphone. Optional; undefined when audio is disabled.
 
+### callId?
+
+> `optional` **callId?**: `CallGuid`
+
 ### channelId
 
 > **channelId**: [`ChannelGuid`](ChannelGuid.md)
@@ -34,6 +38,10 @@ The unique identifier of the community. Optional.
 > **deviceId**: [`DeviceGuid`](DeviceGuid.md)
 
 The unique identifier of the user's device.
+
+### roomRevision
+
+> **roomRevision**: `bigint`
 
 ### screenAudioTrackId?
 

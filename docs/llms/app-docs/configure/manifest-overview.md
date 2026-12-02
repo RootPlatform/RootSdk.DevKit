@@ -26,7 +26,7 @@ Your **manifest file** defines how your code integrates with the Root platform. 
         "networking/gen/server"
       ],
       "nodeModules": [
-        "server/node_modules"
+        "node_modules"
       ]
     }
   },

@@ -11,6 +11,10 @@ Event payload emitted when a user's mute or deafen state changes in a voice chan
 
 ## Properties
 
+### callId?
+
+> `optional` **callId?**: `CallGuid`
+
 ### channelId
 
 > **channelId**: [`ChannelGuid`](ChannelGuid.md)
@@ -60,6 +64,10 @@ Whether the user is currently muted.
 ### isVideoPaused
 
 > **isVideoPaused**: `boolean`
+
+### roomRevision
+
+> **roomRevision**: `bigint`
 
 ### userId
 

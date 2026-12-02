@@ -31,6 +31,10 @@ Represents a user's device state in a WebRTC voice or video channel. Included in
 
 > `optional` **audioTrackId?**: `string`
 
+### callId?
+
+> `optional` **callId?**: `CallGuid`
+
 ### channelId
 
 > **channelId**: [`ChannelGuid`](ChannelGuid.md)
@@ -70,6 +74,10 @@ Represents a user's device state in a WebRTC voice or video channel. Included in
 ### isVideoPaused
 
 > **isVideoPaused**: `boolean`
+
+### roomRevision
+
+> **roomRevision**: `bigint`
 
 ### screenAudioTrackId?
 

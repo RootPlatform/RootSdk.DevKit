@@ -31,9 +31,21 @@ The unique identifier of the community.
 
 Optional channel ID for the system messages channel.
 
+### defaultNotificationStatus
+
+> **defaultNotificationStatus**: [`NotificationStatus`](../enumerations/NotificationStatus.md)
+
+The notification level a leader chose as the community default for members, as a `NotificationStatus`. `Unspecified` means no choice was saved, which Root treats as `Mention`. Set it with `CommunityClient.setNotificationDefault()`.
+
 ### description?
 
 > `optional` **description?**: `string`
+
+### effectiveDefaultNotificationStatus
+
+> **effectiveDefaultNotificationStatus**: [`NotificationStatus`](../enumerations/NotificationStatus.md)
+
+The default notification level that applies to members who have not chosen their own. It is `All` only when `defaultNotificationStatus` is `All` and the community has 250 members or fewer. Otherwise it is `Mention`.
 
 ### isAgeRestricted
 
@@ -68,6 +80,12 @@ Optional updated URI for the community's picture asset.
 > **pictureHex**: `string`
 
 The updated hex color code for the community picture background.
+
+### pushRestricted
+
+> **pushRestricted**: `boolean`
+
+When true, only mentions send push notifications in this community. Root sets it when the community has more than 2,500 members.
 
 ### rejectUnverifiedEmail
 

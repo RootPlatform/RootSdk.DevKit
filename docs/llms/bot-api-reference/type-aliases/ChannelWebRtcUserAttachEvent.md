@@ -17,6 +17,10 @@ Event payload emitted when a user joins a voice channel.
 
 The internal WebRTC track ID for the user's microphone. Optional.
 
+### callId?
+
+> `optional` **callId?**: `CallGuid`
+
 ### channelId
 
 > **channelId**: [`ChannelGuid`](ChannelGuid.md)
@@ -72,6 +76,10 @@ Whether the user joined in a muted state.
 ### isVideoPaused
 
 > **isVideoPaused**: `boolean`
+
+### roomRevision
+
+> **roomRevision**: `bigint`
 
 ### screenAudioTrackId?
 

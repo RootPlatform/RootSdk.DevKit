@@ -23,11 +23,13 @@ Array of role IDs assigned to this member. Always includes the `@everyone` role.
 
 The date and time when the member joined the community.
 
-### nickname
+### ~~nickname~~
 
 > **nickname**: `string`
 
-The member's display name within the community.
+#### Deprecated
+
+Use `username` instead.
 
 ### primaryCommunityRoleId?
 
@@ -64,3 +66,9 @@ Reserved for future use. Currently, always undefined.
 > **userId**: [`UserGuid`](UserGuid.md)
 
 The unique identifier of the user.
+
+### username
+
+> **username**: `string`
+
+The member's name.
