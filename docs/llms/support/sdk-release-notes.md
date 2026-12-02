@@ -9,6 +9,18 @@ summary: Changes in each release of the Root SDK packages: `@rootsdk/server-app`
 
 Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app` and `@rootsdk/dev-tools`.
 
+## 0.23.1
+
+Released 2026-12-02.
+
+Only `@rootsdk/client-app-ui` is published at 0.23.1. The other packages stay at 0.23.0.
+
+### Fixes
+
+**`@rootsdk/client-app-ui`**
+
+- The package no longer contains its own copy of `@rootsdk/client-app`. In 0.23.0 it did, so an App that installs both packages loaded `@rootsdk/client-app` twice, and under the dev host it failed to start because the dev bar element was defined twice. If you use `@rootsdk/client-app-ui` 0.23.0, update it to 0.23.1.
+
 ## 0.23.0
 
 Released 2026-12-02.

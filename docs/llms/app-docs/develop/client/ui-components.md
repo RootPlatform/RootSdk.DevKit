@@ -16,7 +16,7 @@ The component library is published as [`@rootsdk/client-app-ui`](https://www.npm
 ```json
 {
   "dependencies": {
-    "@rootsdk/client-app-ui": "^0.1.0",
+    "@rootsdk/client-app-ui": "^0.23.1",
     "lit": "^3.2.1",
     "lit-element": "^4.1.1"
   }
