@@ -63,9 +63,17 @@ Represents a user's device state in a WebRTC voice or video channel. Included in
 
 > **isDeafened**: `boolean`
 
+### isDrawDenied
+
+> **isDrawDenied**: `boolean`
+
 ### isMuted
 
 > **isMuted**: `boolean`
+
+### isReactDenied
+
+> **isReactDenied**: `boolean`
 
 ### isScreenPaused
 

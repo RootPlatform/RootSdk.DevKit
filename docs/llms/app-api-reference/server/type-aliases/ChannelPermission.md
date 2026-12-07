@@ -53,6 +53,12 @@ Add or remove your own reactions to messages.
 
 Delete messages sent by other members.
 
+### channelEmbedLinks?
+
+> `optional` **channelEmbedLinks?**: `boolean`
+
+Show link previews for web links in your messages. Without it, the links still post but have no preview. Optional in the SDK: left out, it is sent as `false`.
+
 ### channelFullControl
 
 > **channelFullControl**: `boolean`
@@ -82,6 +88,18 @@ Pin or unpin messages in channels.
 > **channelMoveUserOther**: `boolean`
 
 Move members between voice channels.
+
+### channelScreenShareDraw?
+
+> `optional` **channelScreenShareDraw?**: `boolean`
+
+Draw on a screen another member is sharing. Optional in the SDK: left out, it is sent as `false`.
+
+### channelScreenShareReact?
+
+> `optional` **channelScreenShareReact?**: `boolean`
+
+React to a screen another member is sharing. Optional in the SDK: left out, it is sent as `false`.
 
 ### channelUseExternalEmoji
 

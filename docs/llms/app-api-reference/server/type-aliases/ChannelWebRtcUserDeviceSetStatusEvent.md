@@ -51,11 +51,19 @@ Whether the user has been muted by an app or moderator.
 
 Whether the user is currently deafened.
 
+### isDrawDenied
+
+> **isDrawDenied**: `boolean`
+
 ### isMuted
 
 > **isMuted**: `boolean`
 
 Whether the user is currently muted.
+
+### isReactDenied
+
+> **isReactDenied**: `boolean`
 
 ### isScreenPaused
 

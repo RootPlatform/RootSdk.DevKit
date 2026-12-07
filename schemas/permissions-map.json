@@ -246,12 +246,14 @@
     "manifestPermissions": [
       { "permission": "createMessage", "category": "Channel" },
       { "permission": "createMessageAttachment", "category": "Channel", "when": "if message includes attachments" },
-      { "permission": "createMessageMention", "category": "Channel", "when": "if message mentions @All, @Here, or a non-mentionable role" }
+      { "permission": "createMessageMention", "category": "Channel", "when": "if message mentions @All, @Here, or a non-mentionable role" },
+      { "permission": "embedLinks", "category": "Channel", "when": "for link previews of web links in the message" }
     ],
     "accessRuleTargets": [
       { "permission": "createMessage", "target": "on the channel" },
       { "permission": "createMessageAttachment", "target": "on the channel", "toAllow": "sending attachments" },
-      { "permission": "createMessageMention", "target": "on the channel", "toAllow": "mentioning @All, @Here, or non-mentionable roles" }
+      { "permission": "createMessageMention", "target": "on the channel", "toAllow": "mentioning @All, @Here, or non-mentionable roles" },
+      { "permission": "embedLinks", "target": "on the channel", "toAllow": "link previews of web links" }
     ]
   },
   "ChannelMessageClient.delete": {
@@ -264,9 +266,13 @@
     "note": "No permission required to delete your own messages"
   },
   "ChannelMessageClient.edit": {
-    "manifestPermissions": [],
-    "accessRuleTargets": [],
-    "note": "Can only edit messages created by your code; no permission required"
+    "manifestPermissions": [
+      { "permission": "embedLinks", "category": "Channel", "when": "for link previews of web links added in the edit" }
+    ],
+    "accessRuleTargets": [
+      { "permission": "embedLinks", "target": "on the channel", "toAllow": "link previews of web links added in the edit" }
+    ],
+    "note": "Can only edit messages created by your code"
   },
   "ChannelMessageClient.get": {
     "manifestPermissions": [],
