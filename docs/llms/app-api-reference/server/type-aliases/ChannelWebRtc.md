@@ -37,9 +37,17 @@ summary: Object type with properties: callId, channelId, communityId, deviceId, 
 
 > **isDeafened**: `boolean`
 
+### isDrawDenied
+
+> **isDrawDenied**: `boolean`
+
 ### isMuted
 
 > **isMuted**: `boolean`
+
+### isReactDenied
+
+> **isReactDenied**: `boolean`
 
 ### isScreenPaused
 

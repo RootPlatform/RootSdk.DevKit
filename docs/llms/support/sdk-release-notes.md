@@ -9,6 +9,25 @@ summary: Changes in each release of the Root SDK packages: `@rootsdk/server-app`
 
 Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app` and `@rootsdk/dev-tools`.
 
+## 0.24.0
+
+Released 2026-12-07.
+
+Update `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app` and `@rootsdk/dev-tools` to 0.24.0. `@rootsdk/client-app-ui` has no changes and stays at 0.23.1.
+
+No changes in this release affect existing code.
+
+### New
+
+- **`embedLinks` channel permission.** Root shows a link preview for a web link in a message only when the sender has `embedLinks`. Without it, the link still posts but has no preview. If your code posts or edits messages that contain web links, add `"embedLinks": true` to the `channel` permissions in `root-manifest.json`. See [Manifest permissions](../app-bot-shared/configure/manifest-permissions.md).
+- `ChannelPermission` has `channelEmbedLinks`, `channelScreenShareDraw` and `channelScreenShareReact`. They are optional, so code that builds a `ChannelPermission` for `communityRoles.create()` or `communityRoles.edit()` keeps compiling. One you leave out is sent as `false`. `ChannelOverlayPermission` has the same three for access rules.
+- `WebRtcUserInfoResponse` and `ChannelWebRtc` have `isDrawDenied` and `isReactDenied`: whether the member may draw on or react to a shared screen in that channel.
+
+### Packaging CLI
+
+- The CLI warns about manifest keys it does not recognize, such as a misspelled permission name. Root ignores those keys, so check for a typo. Packaging still succeeds. `npx rootsdk build package` prints the warnings.
+- The CLI lists how many files it packages from each folder.
+
 ## 0.23.1
 
 Released 2026-12-02.

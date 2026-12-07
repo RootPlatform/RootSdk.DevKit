@@ -59,6 +59,12 @@ Permission to add reactions to messages.
 
 Permission to delete messages sent by other users.
 
+### channelEmbedLinks?
+
+> `optional` **channelEmbedLinks?**: `boolean`
+
+Permission to show link previews for web links in messages.
+
 ### channelFullControl?
 
 > `optional` **channelFullControl?**: `boolean`
@@ -88,6 +94,18 @@ Permission to pin and unpin messages in the channel.
 > `optional` **channelMoveUserOther?**: `boolean`
 
 Permission to move other users between voice channels.
+
+### channelScreenShareDraw?
+
+> `optional` **channelScreenShareDraw?**: `boolean`
+
+Permission to draw on a screen another member is sharing.
+
+### channelScreenShareReact?
+
+> `optional` **channelScreenShareReact?**: `boolean`
+
+Permission to react to a screen another member is sharing.
 
 ### channelUseExternalEmoji?
 

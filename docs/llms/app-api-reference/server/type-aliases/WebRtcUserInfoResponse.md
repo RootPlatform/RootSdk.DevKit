@@ -41,11 +41,23 @@ Whether the user has an active audio track (microphone enabled).
 
 Whether the user has deafened themselves.
 
+### isDrawDenied
+
+> **isDrawDenied**: `boolean`
+
+Whether the user is denied the `channelScreenShareDraw` permission in this channel, so they cannot draw on a shared screen.
+
 ### isMuted
 
 > **isMuted**: `boolean`
 
 Whether the user has muted themselves.
+
+### isReactDenied
+
+> **isReactDenied**: `boolean`
+
+Whether the user is denied the `channelScreenShareReact` permission in this channel, so they cannot react to a shared screen.
 
 ### isScreen
 

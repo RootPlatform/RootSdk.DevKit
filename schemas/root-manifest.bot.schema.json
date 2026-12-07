@@ -743,6 +743,11 @@
               "description": "React to messages with emoji.",
               "default": false
             },
+            "embedLinks": {
+              "type": "boolean",
+              "description": "Show link previews for web links in messages. Without it, links still post but have no preview.",
+              "default": false
+            },
             "moveUserOther": {
               "type": "boolean",
               "description": "Move another user between voice rooms or channel instances.",

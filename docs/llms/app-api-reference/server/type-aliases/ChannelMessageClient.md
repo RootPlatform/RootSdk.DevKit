@@ -55,6 +55,7 @@ Depending on your usage, you may also need to declare:
 
 - `createMessageAttachment` if message includes attachments
 - `createMessageMention` if message mentions @All, @Here, or a non-mentionable role
+- `embedLinks` for link previews of web links in the message
 
 The community must also create channel access rules that give your code any needed visibility but don't deny these permissions via an overlay:
 
@@ -114,7 +115,11 @@ A promise that resolves to the updated `ChannelMessage` object.
 
 #### Authorization
 
-> **Note:** Can only edit messages created by your code; no permission required
+Depending on your usage, you may also need to declare:
+
+- `embedLinks` for link previews of web links added in the edit
+
+> **Note:** Can only edit messages created by your code
 
 ### flag()
 

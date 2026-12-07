@@ -64,6 +64,7 @@ Channel permissions apply to operations within specific channels and channel gro
 | `createMessageAttachment` | Attach files or media to a message. |
 | `createMessageMention` | Mention users or roles in a message. |
 | `createMessageReaction` | React to messages with emoji. |
+| `embedLinks` | Show link previews for web links in messages. Without it, links still post but have no preview. |
 | `moveUserOther` | Move another user between voice rooms or channel instances. |
 | `voiceMuteOther` | Mute another user in voice. |
 | `voiceDeafenOther` | Deafen another user in voice. |
