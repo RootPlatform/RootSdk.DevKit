@@ -19,13 +19,13 @@ The catalogs further down list every concrete item in `apps/`, `bots/`, `recipes
 ## Quick Start
 
 **Building a bot** (server-only):
-1. Copy `templates/bot/` to your target location.
+1. Run `npx create-root --bot <Name>`. To copy `templates/bot/` by hand instead, replace every `{project}` in the copy with your project name in lowercase.
 2. Load `docs/index.md` (the docs router) and fetch the per-page chunks you need.
 3. Skim `docs/llms/bot-api-reference/Index.md` to know what types, classes, and enums exist — pull specific reference pages when a type or contract question comes up.
 4. Reference `api-samples/` (per-method), `recipes/` (composition patterns — server-side patterns transfer; per-recipe AGENTS.md flags app-only ones), and `bots/` (runnable end-to-end examples).
 
 **Building an app** (client + server + networking):
-1. Copy `templates/app/`.
+1. Run `npx create-root --app <Name>`. To copy `templates/app/` by hand instead, replace every `{project}` in the copy with your project name in lowercase. `npm install` fails while `{project}` is left in.
 2. Load `docs/index.md` and fetch chunks as needed.
 3. Skim `docs/llms/app-api-reference/{client,server}/Index.md` to know what types, classes, and enums exist — pull specific reference pages when a type or contract question comes up.
 4. Reference `api-samples/` (per-method), `recipes/` (composition patterns), and `apps/` (end-to-end architecture). Each sample's `AGENTS.md` states what it demonstrates and does not demonstrate.
