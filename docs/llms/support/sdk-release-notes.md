@@ -19,7 +19,7 @@ No changes in this release affect existing code.
 
 ### New
 
-- **`embedLinks` channel permission.** Root shows a link preview for a web link in a message only when the sender has `embedLinks`. Without it, the link still posts but has no preview. If your code posts or edits messages that contain web links, add `"embedLinks": true` to the `channel` permissions in `root-manifest.json`. See [Manifest permissions](../app-bot-shared/configure/manifest-permissions.md).
+- **`embedLinks` channel permission.** Root shows a link preview for a web link in a message only when the sender has `embedLinks`. Without it, the link still posts but has no preview. If your code posts or edits messages that contain web links, add `"embedLinks": true` to the `channel` permissions in `root-manifest.json`. See [Manifest permissions](../app-docs/configure/manifest-permissions.md).
 - `ChannelPermission` has `channelEmbedLinks`, `channelScreenShareDraw` and `channelScreenShareReact`. They are optional, so code that builds a `ChannelPermission` for `communityRoles.create()` or `communityRoles.edit()` keeps compiling. One you leave out is sent as `false`. `ChannelOverlayPermission` has the same three for access rules.
 - `WebRtcUserInfoResponse` and `ChannelWebRtc` have `isDrawDenied` and `isReactDenied`: whether the member may draw on or react to a shared screen in that channel.
 
