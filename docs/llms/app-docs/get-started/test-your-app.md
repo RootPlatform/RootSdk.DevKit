@@ -67,3 +67,11 @@ ROOT_DEV_BIND_IP=0.0.0.0
 ```
 
 The DevHost then listens on every network interface, on ports 8080, 8081, 8082 and 8090. For a phone or second computer, also start Vite with `npm run client -- --host` and open the address it prints. Anyone on your network can then reach the DevHost, which makes API calls with your `DEV_TOKEN`.
+
+Open your App by `localhost` or an IP address. The DevHost only accepts requests from a page opened on the same address as the DevHost, so a host name such as `mycomputer.local` or a tunnel URL is refused with a 403, and the DevHost logs `[dev-host] Refused a request`. This stops other websites open in your browser from using the DevHost and your `DEV_TOKEN`.
+
+## Requests to other sites
+
+On Root, your App's page can only reach Root's own servers. A `fetch` to an external API, an image from another site, a font or script from a CDN, or a socket to another server fails once your App is published.
+
+The DevHost applies the same rule during local development, so you find these requests before you publish. Each blocked request logs a message in the browser console that starts with `[Root dev] Blocked`. Make the request from your App's server instead, and send the result to the client. A `<link>` or `<script>` in your `index.html` loads before the SDK and is not blocked locally, but it still fails on Root.

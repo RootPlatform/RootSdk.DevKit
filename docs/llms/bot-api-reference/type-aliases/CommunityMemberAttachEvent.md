@@ -55,6 +55,10 @@ The member's online status. See `UserOnlineStatus` for possible values.
 
 > `optional` **profilePictureAssetUri?**: `string`
 
+### statusVersion
+
+> **statusVersion**: `bigint`
+
 ### userDefinedStatus?
 
 > `optional` **userDefinedStatus?**: `string`

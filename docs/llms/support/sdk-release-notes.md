@@ -9,6 +9,22 @@ summary: Changes in each release of the Root SDK packages: `@rootsdk/server-app`
 
 Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app` and `@rootsdk/dev-tools`.
 
+## 0.25.0
+
+Released 2026-12-08.
+
+Update `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app` and `@rootsdk/dev-tools` to 0.25.0. `@rootsdk/client-app-ui` has no changes and stays at 0.23.1.
+
+### Changes to local development
+
+- **The dev host only accepts requests from your App's own address.** Before, any website open in your browser while the dev host ran could call it with your `DEV_TOKEN`: list members, add or remove roles, upload assets, and send App requests as any member. Now a page that calls the dev host must be opened on `localhost` or an IP address, the same one the dev host is reached on. If you open your App through a host name such as `mycomputer.local` or a tunnel URL, the dev host refuses it with a 403. Use the IP address instead. See [Test your App](../app-docs/get-started/test-your-app.md#test-from-another-device-or-a-container).
+- **Your App's page can no longer reach other sites during local development.** On Root, an App's page can only reach Root's own servers, so an external `fetch`, image, font or script already fails once the App is published. The dev host now applies the same rule locally, and logs a `[Root dev] Blocked` message in the browser console for each blocked request. Make those requests from your App's server. See [Requests to other sites](../app-docs/get-started/test-your-app.md#requests-to-other-sites).
+- The dev host serves your App's images itself instead of redirecting the browser to Root's asset servers.
+
+### New
+
+- `CommunityMemberAttachEvent` has `statusVersion`, a `bigint` that orders changes to the member's online status: a larger value is a later change. Compare it only between values for the same member. Code that builds a `CommunityMemberAttachEvent` itself, for example a test mock, needs the new field.
+
 ## 0.24.0
 
 Released 2026-12-07.
