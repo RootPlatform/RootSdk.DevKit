@@ -253,7 +253,7 @@ export class ModerationService extends ModerationServiceBase {
         contentFiltered24H: contentCount,
         manualActions24H: manualCount,
       },
-      recent: recent.map(toAuditProto),
+      recent: amIAdmin ? recent.map(toAuditProto) : [],
       amIAdmin,
       monitoredChannelNames,
       monitoringAll,
