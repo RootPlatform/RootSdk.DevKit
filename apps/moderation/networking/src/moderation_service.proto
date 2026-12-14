@@ -292,7 +292,7 @@ message DashboardSummary {
 
 message GetDashboardResponse {
   DashboardSummary summary = 1;
-  // Most recent entries (any rule type), newest first.
+  // Most recent entries (any rule type), newest first. Empty unless the caller is an admin.
   repeated AuditEntry recent = 2;
   // Caller's admin flag — same flag as GetSettings.is_admin / GetAmIAdmin.
   // Bundled here so the dashboard can render admin-only chrome (gear,
