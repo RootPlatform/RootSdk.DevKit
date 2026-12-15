@@ -16,7 +16,7 @@ Add to your client's `package.json`:
 ```json
 {
   "dependencies": {
-    "@rootsdk/client-app-ui": "^0.23.1",
+    "@rootsdk/client-app-ui": "^1.0.0",
     "lit": "^3.2.1",
     "lit-element": "^4.1.1"
   }

@@ -2,12 +2,26 @@
 path: support/sdk-release-notes.md
 audience: both
 category: guide
-summary: Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app` and `@rootsdk/dev-tools`.
+summary: Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app`, `@rootsdk/client-app-ui` and...
 ---
 
 # SDK release notes
 
-Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app` and `@rootsdk/dev-tools`.
+Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app`, `@rootsdk/client-app-ui` and `@rootsdk/dev-tools`.
+
+## 1.0.0
+
+Released 2026-12-15.
+
+The first stable release of the Root SDK, for the launch of Root 1.0. All five packages are now 1.0.0: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app`, `@rootsdk/client-app-ui` and `@rootsdk/dev-tools`.
+
+There are no API changes since 0.25.0 (0.23.1 for `@rootsdk/client-app-ui`), so nothing in your code needs to change.
+
+**Fixed:** in `@rootsdk/server-app` and `@rootsdk/server-bot`, role membership is now cached per community. Before, an App or Bot installed in more than one community could share one community's role members (for example, Everyone) with another.
+
+Update your `package.json` to `^1.0.0`. A version range such as `^0.25.0` does not include 1.0.0, so your App or Bot stays on 0.25.0 until you change it.
+
+From 1.0.0, the SDK follows semantic versioning: a release that could break existing code gets a new major version, and minor and patch releases keep your code working.
 
 ## 0.25.0
 
