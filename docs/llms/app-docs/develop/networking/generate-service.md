@@ -11,16 +11,7 @@ summary: This article covers how to use the Root tooling to generate your App's 
 
 This article covers how to use the Root tooling to generate your App's networking code from your protobuf definition.
 
-[Diagram: Diagram of the five steps to create a service: plan, define, generate, implement, use. The generate step is highlighted.]
-```
-graph LR
-    A[Plan] --> B[Define]
-    B --> C[Generate]
-    C --> D[Implement]
-    D --> E[Use]
-    classDef highlight stroke-width:5px;
-    class C highlight;
-```
+[Image: Diagram of the five steps to create a service: plan, define, generate, implement, use. The generate step is highlighted.]
 
 ## What is service generation?
 
@@ -151,13 +142,13 @@ By convention, each folder has a nested `src` folder containing the souce code f
 [Diagram: This diagram shows a project with server, client, and networking folders, each with a src subfolder. The networking/src folder includes two .proto files: example1.proto and example2.proto.]
 ```
 graph LR
-    A[📁 project-folder/]
-    A --> B[📁 server/]
-    A --> C[📁 client/]
-    A --> D[📁 networking/]
-    B --> B1[📁 src/]
-    C --> C1[📁 src/]
-    D --> D1[📁 src/]
+    A[project-folder/]
+    A --> B[server/]
+    A --> C[client/]
+    A --> D[networking/]
+    B --> B1[src/]
+    C --> C1[src/]
+    D --> D1[src/]
     D1 --> D2["example1.proto<br/>example2.proto"]
 ```
 
@@ -179,11 +170,11 @@ Your options go in a configuration file named `root-protoc.json`. The file needs
 
 For example, here's a simplified view of the networking folder structure for the **SuggestionBox** App:
 
-[Diagram: This diagram shows a networking folder containing two files—package.json and rootprotoc.json—and a src subfolder with two proto files: suggestion_service.proto and vote_service.proto.]
+[Diagram: This diagram shows a networking folder containing package.json, root-protoc.json, and a src subfolder with two proto files: suggestion.proto and vote.proto.]
 ```
 graph LR
-    networking["📁 networking/"] --> networkingFiles["package.json<br/>root-protoc.json"]
-    networking --> src["📁 src/"] --> srcFiles["suggestion.proto<br/>vote.proto"]
+    networking["networking/"] --> networkingFiles["package.json<br/>root-protoc.json"]
+    networking --> src["src/"] --> srcFiles["suggestion.proto<br/>vote.proto"]
 ```
 
 At a minimum, the config file would need to look like this:
@@ -235,11 +226,11 @@ Given the above configuration, running the generator would produce the structure
 [Diagram: This diagram shows the folder structure under networking/gen, where generated code is placed in client, server, and shared folders. Each folder corresponds to a scoped NPM package.]
 ```
 graph LR
-    A[📁 networking/]
-    A --> B[📁 gen/]
-    B --> B1["📁 client/<br/>(containing package @suggestionbox/gen-client)"]
-    B --> B2["📁 server/<br/>(containing package @suggestionbox/gen-server)"]
-    B --> B3["📁 shared/<br/>(containing package @suggestionbox/gen-shared)"]
+    A[networking/]
+    A --> B[gen/]
+    B --> B1["client/<br/>(containing package @suggestionbox/gen-client)"]
+    B --> B2["server/<br/>(containing package @suggestionbox/gen-server)"]
+    B --> B3["shared/<br/>(containing package @suggestionbox/gen-shared)"]
 ```
 
 ### How to import generated code

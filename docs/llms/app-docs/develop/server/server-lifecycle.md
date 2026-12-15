@@ -67,7 +67,7 @@ stateDiagram-v2
     [*] --> NotRunning
     NotRunning --> Starting: You call start()
     note right of Starting
-  Root invokes your<br/>starting callback.</br>Do your initialization here.
+  Root invokes your<br/>starting callback.<br/>Do your initialization here.
 end note
     Starting --> Started: The call to<br/>your starting<br/>callback returns.
     Started --> Stopping: You or Root calls stop()

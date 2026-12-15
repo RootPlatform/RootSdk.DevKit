@@ -17,13 +17,13 @@ The server of a Root App is written in TypeScript. You can pull in third-party p
 
 This diagram shows the typical structure of the server-side project for a Root App. The `src/` folder contains your main service code, including the entry point and any custom services. The root of the `server/` folder includes configuration files for building and testing your server.
 
-[Diagram: This diagram shows a project with a server folder. The server folder contains package.json and tsconfig.json. There is a src folder below the server folder that contains the server-side Typescript source code for the App.]
+[Diagram: This diagram shows a project with a server folder. The server folder contains package.json, tsconfig.json, and .env. There is a src folder below the server folder that contains the server-side TypeScript source code for the App.]
 ```
 graph LR
-    HOME[📁 project-folder/]
-    HOME --> SERVER[📁 server/]
-    SERVER --> SRC[📁 src/]
-    SERVER --> F1["package.json</br>tsconfig.json</br>.env"]
+    HOME[project-folder/]
+    HOME --> SERVER[server/]
+    SERVER --> SRC[src/]
+    SERVER --> F1["package.json<br/>tsconfig.json<br/>.env"]
     SRC --> F2["main.ts<br/>myService.ts"]
 ```
 
@@ -38,16 +38,16 @@ flowchart LR
   ClientAPI((Client API))  
   ServerAPI --> S1[Community access]
   ServerAPI --> S2[Job scheduler]
-  ServerAPI --> S3[Member group</br>management]
-  ServerAPI --> S4[Track attached</br>users and devices]
-  ServerAPI --> S5[Assets: files,</br>images, more]
-  ServerAPI --> S6[Community</br>log]
-  ServerAPI --> S7[Persistent</br>data storage]
+  ServerAPI --> S3[Member group<br/>management]
+  ServerAPI --> S4[Track attached<br/>users and devices]
+  ServerAPI --> S5[Assets: files,<br/>images, more]
+  ServerAPI --> S6[Community<br/>log]
+  ServerAPI --> S7[Persistent<br/>data storage]
   ServerAPI --> S8[Server lifecycle]
   ClientAPI --> C1[User ID and profile]
-  ClientAPI --> C2[File upload</br>and display]
-  ClientAPI --> C3[Theme methods</br>and events]
-  ServerAPI --> Shared1[Exceptions from</br>server to client]
+  ClientAPI --> C2[File upload<br/>and display]
+  ClientAPI --> C3[Theme methods<br/>and events]
+  ServerAPI --> Shared1[Exceptions from<br/>server to client]
   ClientAPI --> Shared1
   ServerAPI --> Shared2[Guid types]
   ClientAPI --> Shared2
@@ -77,6 +77,17 @@ So a compiled `.node` binary built on Windows, on macOS, or on a glibc Linux wil
 Your uploaded package cannot exceed **100 MiB**. This is a limit on the package you upload, not on the data your App stores later, and an upload above it is rejected.
 
 Two things commonly push a package over the limit: bundling large binary assets that belong in the asset pipeline, and shipping the whole of a large dependency when you use one part of it. If you are close to the limit, check what is in `node_modules` before anything else.
+
+### How memory and CPU limits work
+
+Each community that installs your App gets its own server, with these limits:
+
+| Resource | Limit |
+|---|---|
+| Memory | **256 MiB** |
+| CPU | **0.2** of one CPU core |
+
+The memory limit covers your whole server process. A server that goes over it is stopped and restarted without running your stopping callback.
 
 ### Files on the server's disk
 

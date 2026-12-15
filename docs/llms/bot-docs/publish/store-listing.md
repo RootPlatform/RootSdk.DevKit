@@ -34,7 +34,7 @@ Your name is reserved when you first release. Until then, the name you registere
 
 ## Release
 
-The **Listing** tab shows anything that is missing under **Before you can release**. To release, you need every required field in the table, and your organization needs to be certified and have permission to release to the store. Contact Root support to get both.
+The **Listing** tab shows anything that is missing under **Before you can release**. To release, you need every required field in the table, and your organization needs to be certified and have permission to release to the store. Your organization gets both when its owner [verifies their identity](organization.md).
 
 ## Privacy policy
 

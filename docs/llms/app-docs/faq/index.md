@@ -70,7 +70,7 @@ Root does not install it for you. Open your staging community, open its App Stor
 
 If it is not in that App Store, check these:
 
-- Your organization is certified. Without certification, Root does not create a staging community.
+- Your organization is certified. Root certifies it when its owner verifies their identity, and without certification, Root does not create a staging community. See [Organization and identity verification](../publish/organization.md).
 - The version is in **Pre-release** on the **Versions** tab. The staging App Store lists only Apps and Bots that have a version in Pre-release. After you release a version, it is no longer in Pre-release.
 
 See [Pre-release and release](../publish/release.md).

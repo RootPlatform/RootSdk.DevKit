@@ -11,16 +11,7 @@ summary: This article covers how to implement the server side of your App's netw
 
 This article covers how to implement the server side of your App's networking services.
 
-[Diagram: Diagram of the five steps to create a service: plan, define, generate, implement, use. The implement step is highlighted.]
-```
-graph LR
-    A[Plan] --> B[Define]
-    B --> C[Generate]
-    C --> D[Implement]
-    D --> E[Use]
-    classDef highlight stroke-width:5px;
-    class D highlight;
-```
+[Image: Diagram of the five steps to create a service: plan, define, generate, implement, use. The implement step is highlighted.]
 
 ## Overview
 

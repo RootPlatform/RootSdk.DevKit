@@ -26,7 +26,7 @@ Only one version is in Pre-release at a time. When you pre-release a new version
 
 Your staging community is a community on Root for testing your Apps and Bots. Its name is your organization name with `-Staging` at the end, and it is not listed in Discover.
 
-- Root creates it the first time you pre-release a version. Your organization must be certified first. If it is not, the pre-release is saved but no staging community is created.
+- Root creates it the first time you pre-release a version. Your organization must be certified first, which happens when its owner [verifies their identity](organization.md). If it is not, the pre-release is saved but no staging community is created.
 - Your App or Bot is not installed in it automatically. Open the staging community in Root, open its App Store and install it yourself.
 - Its App Store lists only your organization's Apps and Bots that have a version in Pre-release. A version that is Draft or Released does not appear there.
 
@@ -40,7 +40,7 @@ When you pre-release a later version, Root updates the install in your staging c
 
 ## Release a version
 
-Select **Release** for the version, on the **Versions** tab or the **Listing** tab. To release, your organization must be certified and have permission to release, and your [store listing](store-listing.md) must be complete. The **Listing** tab shows anything that is missing.
+Select **Release** for the version, on the **Versions** tab or the **Listing** tab. To release, your organization must be certified and have permission to release, and your [store listing](store-listing.md) must be complete. Your organization gets both when its owner [verifies their identity](organization.md). The **Listing** tab shows anything that is missing.
 
 ## How installed communities get a new version
 

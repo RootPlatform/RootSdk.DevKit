@@ -9,6 +9,16 @@ summary: Changes in each release of the Root SDK packages: `@rootsdk/server-app`
 
 Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app`, `@rootsdk/client-app-ui` and `@rootsdk/dev-tools`.
 
+## 1.0.1
+
+Released 2026-12-15.
+
+`@rootsdk/server-app` and `@rootsdk/server-bot` are now 1.0.1. The other packages stay at 1.0.0.
+
+**Changed:** at startup, the server now logs a short summary of its database settings: the database type and `host:port/name` (or the SQLite file). It used to log the full `DATABASE_CONFIG`, including any password in it. If `DATABASE_CONFIG` can't be parsed, the log now names the kind of error instead of repeating the value. Apps and Bots hosted by Root pass the password separately, so their logs were not affected. If you run your own server with a password in `DATABASE_CONFIG`, we recommend updating.
+
+A range such as `^1.0.0` already includes 1.0.1, so `npm update` picks it up.
+
 ## 1.0.0
 
 Released 2026-12-15.

@@ -11,16 +11,7 @@ summary: This article covers how to use a service in the client side of your App
 
 This article covers how to use a service in the client side of your App.
 
-[Diagram: Diagram of the five steps to create a service: plan, define, generate, implement, use. The use step is highlighted.]
-```
-graph LR
-    A[Plan] --> B[Define]
-    B --> C[Generate]
-    C --> D[Implement]
-    D --> E[Use]
-    classDef highlight stroke-width:5px;
-    class E highlight;
-```
+[Image: Diagram of the five steps to create a service: plan, define, generate, implement, use. The use step is highlighted.]
 
 ## Overview
 
