@@ -466,7 +466,7 @@
                         "object",
                         "null"
                       ],
-                      "description": "Dropdown with custom label/value options.",
+                      "description": "Dropdown with custom options.",
                       "x-doc-note": "The Root clients don't yet show a UI for this type; admins can't configure it until client support ships.",
                       "x-doc-runtime-type": "string[]",
                       "properties": {
@@ -479,30 +479,30 @@
                         },
                         "options": {
                           "type": "array",
-                          "description": "List of label/value pairs for the dropdown.",
+                          "description": "List of key/value pairs for the dropdown.",
                           "items": {
                             "type": "object",
                             "required": [
-                              "label",
+                              "key",
                               "value"
                             ],
                             "properties": {
-                              "label": {
+                              "key": {
                                 "type": "string",
-                                "description": "User-facing option text.",
-                                "examples": [
-                                  "Low",
-                                  "Medium",
-                                  "High"
-                                ]
-                              },
-                              "value": {
-                                "type": "string",
-                                "description": "Machine value for the option.",
+                                "description": "Option ID. Your server receives this when the option is selected.",
                                 "examples": [
                                   "low",
                                   "medium",
                                   "high"
+                                ]
+                              },
+                              "value": {
+                                "type": "string",
+                                "description": "Option text admins see in the dropdown.",
+                                "examples": [
+                                  "Low",
+                                  "Medium",
+                                  "High"
                                 ]
                               }
                             },
@@ -558,15 +558,38 @@
                       "x-doc-note": "The Root clients don't yet show a UI for this type; admins can't configure it until client support ships.",
                       "x-doc-runtime-type": "{ year: number, month: number, day: number }",
                       "properties": {
-                        "date": {
+                        "value": {
                           "type": [
                             "object",
                             "null"
                           ],
-                          "description": "Raw date object.",
+                          "description": "Default date.",
+                          "properties": {
+                            "year": {
+                              "type": "integer"
+                            },
+                            "month": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12
+                            },
+                            "day": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 31
+                            }
+                          },
+                          "required": [
+                            "year",
+                            "month",
+                            "day"
+                          ],
+                          "additionalProperties": false,
                           "examples": [
                             {
-                              "$date": "2025-08-05"
+                              "year": 2025,
+                              "month": 8,
+                              "day": 5
                             }
                           ]
                         }
