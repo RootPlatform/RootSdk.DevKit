@@ -176,7 +176,7 @@ API reference for Root Bot development.
 
 Troubleshooting and support resources.
 
-- [SDK release notes](llms/support/sdk-release-notes.md) **[guide]**: Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app` and `@rootsdk/dev-tools`.
+- [SDK release notes](llms/support/sdk-release-notes.md) **[guide]**: Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app`, `@rootsdk/client-app-ui` and...
 - [Root developer support](llms/support/support-home.md) **[guide]**: Get help building on Root, whether you want to ask the community or reach the team directly.
 
 ## Optional
