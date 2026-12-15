@@ -20,9 +20,9 @@ This diagram shows the typical structure of a Root Bot. The `src/` folder contai
 [Diagram: This diagram shows a Root Bot project. The project folder contains package.json, tsconfig.json, and .env. There is a src folder below the project folder that contains the server-side Typescript source code for the Bot.]
 ```
 graph LR
-    HOME[📁 project-folder/]
-    HOME --> SRC[📁 src/]
-    HOME --> F1["package.json</br>tsconfig.json</br>.env"]
+    HOME[project-folder/]
+    HOME --> SRC[src/]
+    HOME --> F1["package.json<br/>tsconfig.json<br/>.env"]
     SRC --> F2["main.ts<br/>myBot.ts"]
 ```
 
@@ -36,9 +36,9 @@ flowchart LR
   BotAPI((Bot API))
   BotAPI --> S1[Community access]
   BotAPI --> S2[Job scheduler]
-  BotAPI --> S3[Member group</br>management]
-  BotAPI --> S4[Server-side</br>logging]
-  BotAPI --> S5[Persistent</br>data storage]
+  BotAPI --> S3[Member group<br/>management]
+  BotAPI --> S4[Server-side<br/>logging]
+  BotAPI --> S5[Persistent<br/>data storage]
   BotAPI --> S6[Server lifecycle]
 ```
 
@@ -62,6 +62,17 @@ So a compiled `.node` binary built on Windows, on macOS, or on a glibc Linux wil
 Your uploaded package cannot exceed **100 MiB**. This is a limit on the package you upload, not on the data your Bot stores later, and an upload above it is rejected.
 
 Two things commonly push a package over the limit: bundling large binary assets that belong in the asset pipeline, and shipping the whole of a large dependency when you use one part of it. If you are close to the limit, check what is in `node_modules` before anything else.
+
+### How memory and CPU limits work
+
+Each community that installs your Bot gets its own server, with these limits:
+
+| Resource | Limit |
+|---|---|
+| Memory | **256 MiB** |
+| CPU | **0.2** of one CPU core |
+
+The memory limit covers your whole server process. A server that goes over it is stopped and restarted without running your stopping callback.
 
 ### Files on the server's disk
 

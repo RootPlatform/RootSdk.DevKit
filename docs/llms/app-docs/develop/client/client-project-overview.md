@@ -17,13 +17,13 @@ The client is a full GUI application written in TypeScript using web tech. You c
 
 This diagram shows the typical structure of the client-side project. The `src/` folder contains the main entry points, while the `client/` folder includes configuration and build files.
 
-[Diagram: This diagram shows a project with client folder. The client folder contains the files global.d.ts, index.html, package.json, tsconfig.json, and vite.config.ts. There is a src folder below the server folder that contains the client-side Typescript and React source code for the App.]
+[Diagram: This diagram shows a project with client folder. The client folder contains the files global.d.ts, index.html, package.json, tsconfig.json, and vite.config.ts. There is a src folder below the client folder that contains the client-side TypeScript and React source code for the App.]
 ```
 graph LR
-    HOME[📁 project-folder/]
-    HOME --> CLIENT[📁 client/]
-    CLIENT --> SRC[📁 src/]
-    CLIENT --> F1["global.d.ts</br>index.html</br>package.json</br>tsconfig.json</br>vite.config.ts"]
+    HOME[project-folder/]
+    HOME --> CLIENT[client/]
+    CLIENT --> SRC[src/]
+    CLIENT --> F1["global.d.ts<br/>index.html<br/>package.json<br/>tsconfig.json<br/>vite.config.ts"]
     SRC --> F2["App.tsx<br/>index.tsx"]
 ```
 
@@ -38,16 +38,16 @@ flowchart LR
   ClientAPI((Client API))  
   ServerAPI --> S1[Community access]
   ServerAPI --> S2[Job scheduler]
-  ServerAPI --> S3[Member group</br>management]
-  ServerAPI --> S4[Track attached</br>users and devices]
-  ServerAPI --> S5[Assets: files,</br>images, more]
-  ServerAPI --> S6[Community</br>log]
-  ServerAPI --> S7[Persistent</br>data storage]
+  ServerAPI --> S3[Member group<br/>management]
+  ServerAPI --> S4[Track attached<br/>users and devices]
+  ServerAPI --> S5[Assets: files,<br/>images, more]
+  ServerAPI --> S6[Community<br/>log]
+  ServerAPI --> S7[Persistent<br/>data storage]
   ServerAPI --> S8[Server lifecycle]
   ClientAPI --> C1[User ID and profile]
-  ClientAPI --> C2[File upload</br>and display]
-  ClientAPI --> C3[Theme methods</br>and events]
-  ServerAPI --> Shared1[Exceptions from</br>server to client]
+  ClientAPI --> C2[File upload<br/>and display]
+  ClientAPI --> C3[Theme methods<br/>and events]
+  ServerAPI --> Shared1[Exceptions from<br/>server to client]
   ClientAPI --> Shared1
   ServerAPI --> Shared2[Guid types]
   ClientAPI --> Shared2

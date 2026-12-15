@@ -38,7 +38,7 @@ flowchart LR
             you[Your App's client]
         end
     end
-    you -- All traffic goes</br>through Root --> Internet
+    you -- All traffic goes<br/>through Root --> Internet
 ```
 
 ## What is the client lifecycle?

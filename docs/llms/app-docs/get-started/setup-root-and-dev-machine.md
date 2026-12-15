@@ -43,7 +43,12 @@ Here are the steps to create a Root account:
 
 The Root developer program lets you generate credentials for testing and publish your work to the store.
 
-Open the [Root Developer Portal](https://dev.rootapp.com) and login with your Root account. That's it, you're in!
+Open the [Root Developer Portal](https://dev.rootapp.com) and sign in with your Root account. Then:
+
+1. Create your organization, or open the invite link an organization owner sent you to join theirs.
+1. If you are the owner, verify your identity with Stripe. You need a verified email address on your Root account, a government ID with your photo, and a camera. It takes a few minutes, and nobody at Root needs to approve it.
+
+Members don't verify. The **Organization and identity verification** page in the **Publish** section has the details.
 
 ## 3. Create a project
 

@@ -11,16 +11,7 @@ summary: This article covers how to define your App's networking services.
 
 This article covers how to define your App's networking services.
 
-[Diagram: Diagram of the five steps to create a service: plan, define, generate, implement, use. The define step is highlighted.]
-```
-graph LR
-    A[Plan] --> B[Define]
-    B --> C[Generate]
-    C --> D[Implement]
-    D --> E[Use]
-    classDef highlight stroke-width:5px;
-    class B highlight;
-```
+[Image: Diagram of the five steps to create a service: plan, define, generate, implement, use. The define step is highlighted.]
 
 ## What is a service definition?
 

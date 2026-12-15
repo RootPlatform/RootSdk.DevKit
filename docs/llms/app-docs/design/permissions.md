@@ -24,9 +24,9 @@ flowchart LR
   API((Root API))
   API --> S1[Community APIs]
   API --> S2[Job scheduler]
-  API --> S3[Member group</br>management]
-  API --> S4[Server-side</br>logging]
-  API --> S5[Persistent</br>data storage]
+  API --> S3[Member group<br/>management]
+  API --> S4[Server-side<br/>logging]
+  API --> S5[Persistent<br/>data storage]
   API --> S6[Server lifecycle]
   API --> S7[...]
   style S1 stroke:#0284c7,stroke-width:3px

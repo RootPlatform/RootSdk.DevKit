@@ -83,7 +83,7 @@ Your manifest must be **named** `root-manifest.json`. The file must be located d
 [Diagram: Diagram showing a project folder containing the root-manifest.json file.]
 ```
 graph LR
-    A[📁 project-folder/]
+    A[project-folder/]
     A --> B["root-manifest.json"]
 ```
 

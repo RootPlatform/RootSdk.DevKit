@@ -50,6 +50,7 @@ Cross-cutting behaviours, resolution rules, and lifecycle semantics. Load the li
 - **How member groups work**: Understanding how membership resolves helps you design groups that stay accurate as your community changes. → [Member groups](llms/app-docs/develop/server/member-groups.md)
 - **Lifecycle callbacks**: The Root API lets you register two lifecycle callbacks that Root invokes when your server enters the corresponding state. → [Server lifecycle](llms/app-docs/develop/server/server-lifecycle.md)
 - **What is the server lifecycle?**: The *lifecycle* is the set of states your server moves through: *NotRunning*, *Starting*, *Started*, and *Stopping*. → [Server lifecycle](llms/app-docs/develop/server/server-lifecycle.md)
+- **How memory and CPU limits work**: The memory limit covers your whole server process. → [Server project overview](llms/app-docs/develop/server/server-project-overview.md)
 - **How native dependencies work**: Packaging does not rebuild native modules. → [Server project overview](llms/app-docs/develop/server/server-project-overview.md)
 - **How the package size limit works**: Your uploaded package cannot exceed 100 MiB. → [Server project overview](llms/app-docs/develop/server/server-project-overview.md)
 - **How Root Apps work**: When you build a Root App, you'll code all three of these components. → [Root App overview](llms/app-docs/get-started/app-overview.md)
@@ -250,6 +251,7 @@ Individual articles covering configuration, design, development, and tutorials. 
 - [Set up Root and your dev machine](llms/app-docs/get-started/setup-root-and-dev-machine.md) **[guide]**: You can develop for the Root Platform on Windows or macOS. You'll need to do a few Root setup tasks before starting to write code.
 - [Test your Root App](llms/app-docs/get-started/test-your-app.md) **[guide]**: Root supports testing your App locally. Both your App's client and server are hosted on your local machine.
 - [What's next?](llms/app-docs/get-started/whats-next.md) **[guide]**: You're ready to start building. Your dev setup is done, your Root account is active, and you've seen how Root code is organized.
+- [Organization and identity verification](llms/app-docs/publish/organization.md) **[guide]**: Every App and Bot on Root belongs to a developer organization. Each organization has one owner, who verifies their identity once.
 - [Package your code](llms/app-docs/publish/package.md) **[guide]**: The `rootsdk build package` command packages your compiled code for distribution. It creates a `.pkg` file based on your `root-manifest.json`.
 - [Register your App](llms/app-docs/publish/register.md) **[guide]**: To register your App with Root, create a project for it in the Root Developer Portal.
 - [Pre-release and release](llms/app-docs/publish/release.md) **[guide]**: After you [upload](./upload.md) a package, it appears as a new version on the **Versions** tab of your project in the [Root Developer...
@@ -310,6 +312,7 @@ Individual articles covering configuration, design, development, and tutorials. 
 - [Set up Root and your dev machine](llms/bot-docs/get-started/setup-root-and-dev-machine.md) **[guide]**: You can develop for the Root Platform on Windows or macOS. You'll need to do a few Root setup tasks before starting to write code.
 - [Test your Root Bot](llms/bot-docs/get-started/test-your-bot.md) **[guide]**: Root supports testing your Bot locally. Your Bot still needs a valid `DEV_TOKEN` because execution isn't fully local.
 - [What's next?](llms/bot-docs/get-started/whats-next.md) **[guide]**: You're ready to start building. Your dev setup is done, your Root account is active, and you've seen how Root code is organized.
+- [Organization and identity verification](llms/bot-docs/publish/organization.md) **[guide]**: Every App and Bot on Root belongs to a developer organization. Each organization has one owner, who verifies their identity once.
 - [Package your code](llms/bot-docs/publish/package.md) **[guide]**: The `rootsdk build package` command packages your compiled code for distribution. It creates a `.pkg` file based on your `root-manifest.json`.
 - [Register your Bot](llms/bot-docs/publish/register.md) **[guide]**: To register your Bot with Root, create a project for it in the Root Developer Portal.
 - [Pre-release and release](llms/bot-docs/publish/release.md) **[guide]**: After you [upload](./upload.md) a package, it appears as a new version on the **Versions** tab of your project in the [Root Developer...
