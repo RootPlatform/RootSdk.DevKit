@@ -17,7 +17,9 @@ API calls can fail for several reasons: the resource doesn't exist, your code la
 
 ## RootApiException
 
-All API methods throw `RootApiException` on failure. This exception extends the standard JavaScript `Error` class and includes an `errorCode` property that indicates what went wrong.
+When Root refuses a request, API methods throw `RootApiException`. This exception extends the standard JavaScript `Error` class and includes an `errorCode` property that indicates what went wrong.
+
+A call can also fail before Root answers it: the request times out, the connection drops, or the server hits an unexpected error. These failures throw a gRPC error that extends `Error` but isn't a `RootApiException`. It has no `errorCode`; its `code` property holds the gRPC status name, such as `DEADLINE_EXCEEDED`, `UNAVAILABLE` or `INTERNAL`. Always keep a fallback for errors that aren't a `RootApiException`, as in the example below.
 
 ```ts
 import {

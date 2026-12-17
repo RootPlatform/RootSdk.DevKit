@@ -9,6 +9,21 @@ summary: Changes in each release of the Root SDK packages: `@rootsdk/server-app`
 
 Changes in each release of the Root SDK packages: `@rootsdk/server-app`, `@rootsdk/server-bot`, `@rootsdk/client-app`, `@rootsdk/client-app-ui` and `@rootsdk/dev-tools`.
 
+## 1.0.2
+
+Released 2026-12-17.
+
+`@rootsdk/dev-tools` is now 1.0.2. The other packages stay at 1.0.1 (`@rootsdk/server-app`, `@rootsdk/server-bot`) and 1.0.0 (`@rootsdk/client-app`, `@rootsdk/client-app-ui`). This release changes only the `rootsdk` command line tool; nothing in your code needs to change.
+
+**Changed:** `rootsdk upload package` checks the token and the package before it connects, and its errors now say what to do and link to [Upload your code](../app-docs/publish/upload.md):
+
+- If you pass your `DEV_TOKEN` (or a whole `DEV_TOKEN=` line) instead of your upload token, the upload stops and tells you where to generate an upload token. Before, it failed with only "Authentication failed".
+- If the token doesn't look like an upload token, which starts with `auth_`, it shows a warning and tries anyway.
+- A package over 100 MiB stops the upload with exit code 8, before anything is sent. Before, the upload ran and then failed with "Bad gRPC response. HTTP status code: 413". `rootsdk build package` also warns when the package it builds is over 100 MiB.
+- A rejected token, a version that isn't higher than the last one you uploaded, and a package the server refuses as too large each get a message that says what to fix.
+
+A range such as `^1.0.0` already includes 1.0.2, so `npm update` picks it up.
+
 ## 1.0.1
 
 Released 2026-12-15.

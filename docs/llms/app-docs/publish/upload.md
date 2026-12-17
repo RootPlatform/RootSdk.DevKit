@@ -13,7 +13,9 @@ The `rootsdk upload` command deploys your code to the Root cloud. You must provi
 
 Generate your upload token in the [Root Developer Portal](https://dev.rootapp.com) under **Settings > Tokens**. It starts with `auth_` and belongs to your developer account. Generating a new one makes the previous one stop working.
 
-The upload token isn't your `DEV_TOKEN`. The `DEV_TOKEN` in your `.env` file only lets the DevHost run your code in your test community, and an upload with it fails with an authentication error.
+The upload token isn't your `DEV_TOKEN`. The `DEV_TOKEN` in your `.env` file only lets the DevHost run your code in your test community. Upload doesn't accept it, and tells you if you use it by mistake.
+
+If upload says your token was rejected, you're probably using an older token. Generate a new one and use that.
 
 Anyone with your upload token can upload new versions as you. Keep it out of your project folder.
 
@@ -47,6 +49,12 @@ npx rootsdk upload package [options]
 Upload reads the version from the `root-manifest.json` packed inside the `.pkg` file, not from the one in your project folder. Each upload needs a version greater than the latest version you've uploaded.
 
 After you change `version` in `root-manifest.json`, build a new package with `npx rootsdk build package` and upload that file. If the upload says your version "is not greater than the latest existing version" and names an older version than the one in your manifest, you're uploading a package built before the change.
+
+## Package size
+
+A package can be at most 100 MiB. Upload checks the size before it sends anything and stops if the package is larger, and `npx rootsdk build package` warns when the package it builds is over the limit.
+
+Large packages usually carry `node_modules` the server doesn't need, or binary files that belong in the asset pipeline. Check what's in `node_modules` first. For apps, [How the package size limit works](../develop/server/server-project-overview.md#how-the-package-size-limit-works) has more detail.
 
 ## Rejected uploads
 
