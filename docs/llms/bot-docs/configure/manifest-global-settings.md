@@ -224,7 +224,7 @@ Dropdown with custom options. Your server receives `string[]`.
 | Property | Type | Description |
 | -------- | ---- | ----------- |
 | `multiSelect` | `boolean` | Allow multiple options. |
-| `options` | `array` | List of `{ label, value }` pairs. |
+| `options` | `array` | List of `{ key, value }` pairs. `key` is the option's ID, which your server receives; `value` is the text admins see. |
 
 ### `timestamp`
 
